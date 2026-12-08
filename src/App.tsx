@@ -15,6 +15,7 @@ import { useLenis } from "./hooks/useLenis";
 import { usePageMotion } from "./hooks/usePageMotion";
 import { getLenis } from "./lib/lenisStore";
 import { isCardEntry, useRoute } from "./lib/router";
+import { warmHome } from "./lib/warmHome";
 import styles from "./App.module.css";
 
 export default function App() {
@@ -39,6 +40,12 @@ export default function App() {
     dismissIntro();
   }, [dismissIntro, revealHome]);
   const route = useRoute();
+
+  // Kick asset + GPU warm ASAP (covers, DNA, logos) while the gate is up.
+  useEffect(() => {
+    void warmHome();
+  }, []);
+
   // Lenis + DOM/WebGL pod czarnym ekranem; animacje wejścia dopiero przy reveal.
   useLenis(booted);
   usePageMotion(ready && route === "home");
@@ -104,7 +111,8 @@ export default function App() {
           <AboutPage />
         ) : (
           <main id="main">
-            <Hero effectsReady={ready} />
+            {/* Boot wave under the black gate so the first paint isn't a cold ShaderMount. */}
+            <Hero effectsReady={booted} />
             <DnaField>
               <Work />
               <About />

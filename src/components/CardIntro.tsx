@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { logoParts } from "../data/logo";
 import { armCardMusic, startCardMusicFromTap } from "../lib/cardAudio";
+import { isHomeWarm, warmHome, warmHomeOrTimeout } from "../lib/warmHome";
 import topbarStyles from "./Topbar.module.css";
 import styles from "./CardIntro.module.css";
 
 const MESSAGE = "Miło Cię poznać, zobacz co możemy razem zbudować";
 const HOLD_MS = 1500;
 const FADE_MS = 1100;
+const WARM_HINT_MS = 900;
 
 type Props = {
   /** Home pojawia się pod czarnym ekranem, gdy zaczyna się fade. */
@@ -20,11 +22,25 @@ export function CardIntro({ onReveal, onDone }: Props) {
   const [visible, setVisible] = useState("");
   const [leaving, setLeaving] = useState(false);
   const [doneTyping, setDoneTyping] = useState(false);
+  const [showWarmHint, setShowWarmHint] = useState(false);
   const starting = useRef(false);
 
   useEffect(() => {
     return armCardMusic();
   }, []);
+
+  // Prefetch covers / DNA / wake GPU while the user reads “Dotknij”.
+  useEffect(() => {
+    void warmHome();
+  }, []);
+
+  useEffect(() => {
+    if (begun || isHomeWarm()) return;
+    const id = window.setTimeout(() => {
+      if (!isHomeWarm()) setShowWarmHint(true);
+    }, WARM_HINT_MS);
+    return () => window.clearTimeout(id);
+  }, [begun]);
 
   useEffect(() => {
     if (!begun) return;
@@ -39,9 +55,13 @@ export function CardIntro({ onReveal, onDone }: Props) {
       setDoneTyping(true);
       later(() => {
         if (cancelled) return;
-        setLeaving(true);
-        onReveal();
-        later(onDone, FADE_MS);
+        // Hold the black gate until home is warm (or timeout) so reveal is smooth.
+        void warmHomeOrTimeout(2200).then(() => {
+          if (cancelled) return;
+          setLeaving(true);
+          onReveal();
+          later(onDone, FADE_MS);
+        });
       }, hold);
     };
 
@@ -126,7 +146,7 @@ export function CardIntro({ onReveal, onDone }: Props) {
       )}
       {begun ? null : (
         <p className={styles.soundOn} aria-hidden="true">
-          sound on
+          {showWarmHint ? "przygotowuję efekty · sound on" : "sound on"}
         </p>
       )}
     </div>
