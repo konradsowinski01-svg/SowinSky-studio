@@ -13,7 +13,8 @@ void main() {
 }`;
 
 const FRAGMENT = `
-precision highp float;
+// mediump: Windows ANGLE / many Android GPUs reject or throttle highp.
+precision mediump float;
 varying vec2 uv;
 uniform sampler2D image;
 uniform float time;
@@ -336,15 +337,14 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
     };
 
-    // Android / low-power: static poster only — no perpetual WebGL rAF × 4 cards.
-    if (tier !== "high") {
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+    const paintStaticOn = (el: HTMLCanvasElement) => {
+      const ctx = el.getContext("2d");
+      if (!ctx) return () => {};
       const paint = () => {
-        const rect = canvas.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
         const dpr = canvasDpr(tier);
-        canvas.width = Math.max(1, Math.round(rect.width * dpr));
-        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        el.width = Math.max(1, Math.round(rect.width * dpr));
+        el.height = Math.max(1, Math.round(rect.height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, rect.width, rect.height);
         // Match WebGL bleed framing roughly: draw poster in the card core.
@@ -354,7 +354,7 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
       };
       paint();
       const ro = new ResizeObserver(paint);
-      ro.observe(canvas);
+      ro.observe(el);
       if (imageSrc) {
         loadCover(imageSrc)
           .then((img) => {
@@ -368,25 +368,62 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
         cancelled = true;
         ro.disconnect();
       };
+    };
+
+    /** After a failed WebGL bind, swap the node so 2D context is available. */
+    const fallbackStatic = (glAttempt?: WebGLRenderingContext | null) => {
+      glAttempt?.getExtension("WEBGL_lose_context")?.loseContext();
+      const parent = canvas.parentElement;
+      if (!parent || !glAttempt) return paintStaticOn(canvas);
+      const fresh = canvas.cloneNode(false) as HTMLCanvasElement;
+      parent.replaceChild(fresh, canvas);
+      canvasRef.current = fresh;
+      return paintStaticOn(fresh);
+    };
+
+    // Low / reduced-motion: static poster. Medium + high get WebGL sand
+    // (Android was high-only before — sand never ran and looked broken).
+    if (tier === "low") {
+      return paintStaticOn(canvas);
+    }
+
+    // Probe on a throwaway canvas first — once this canvas gets a WebGL
+    // context it can never fall back to 2D (ANGLE / driver compile fails).
+    const sandOk = (() => {
+      const probe = document.createElement("canvas");
+      const pgl = probe.getContext("webgl", { failIfMajorPerformanceCaveat: false });
+      if (!pgl) return false;
+      const pv = compile(pgl, pgl.VERTEX_SHADER, VERTEX);
+      const pf = compile(pgl, pgl.FRAGMENT_SHADER, FRAGMENT);
+      if (!pv || !pf) return false;
+      const pp = pgl.createProgram();
+      if (!pp) return false;
+      pgl.attachShader(pp, pv);
+      pgl.attachShader(pp, pf);
+      pgl.linkProgram(pp);
+      return !!pgl.getProgramParameter(pp, pgl.LINK_STATUS);
+    })();
+    if (!sandOk) {
+      return paintStaticOn(canvas);
     }
 
     const gl = canvas.getContext("webgl", {
       alpha: true,
       antialias: tier === "high",
       premultipliedAlpha: true,
-      powerPreference: tier === "high" ? "high-performance" : "low-power",
+      powerPreference: tier === "high" ? "high-performance" : "default",
     });
-    if (!gl) return;
+    if (!gl) return paintStaticOn(canvas);
 
     const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
     const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-    if (!vertex || !fragment) return;
+    if (!vertex || !fragment) return fallbackStatic(gl);
     const program = gl.createProgram();
-    if (!program) return;
+    if (!program) return fallbackStatic(gl);
     gl.attachShader(program, vertex);
     gl.attachShader(program, fragment);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return fallbackStatic(gl);
     gl.useProgram(program);
 
     const buffer = gl.createBuffer();
@@ -458,9 +495,9 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
       smoothVelocity += (targetVelocity - smoothVelocity) * 0.12;
       targetVelocity *= 0.92;
 
-      // Edge of viewport: draw every other frame — last image stays on canvas.
+      // Edge of viewport / medium tier: draw every other frame — last image stays.
       const lightEdge = intersectionRatio > 0 && intersectionRatio < 0.22;
-      if (lightEdge) {
+      if (lightEdge || tier === "medium") {
         frameSkip ^= 1;
         if (frameSkip) return;
       } else {

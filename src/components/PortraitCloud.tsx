@@ -345,7 +345,7 @@ export function PortraitCloud() {
       const mobile = w < 810;
       const refW = layout.aboutW;
       const refH = layout.aboutH;
-      const scale = Math.min(refW, Math.min(refH, window.innerHeight)) * (mobile ? 1.85 : 2.55);
+      const scale = Math.min(refW, Math.min(refH, window.innerHeight)) * (mobile ? 2.15 : 2.55);
       // Sticky pin keeps the canvas in the viewport; pin helix to visual center.
       // Live rect.top every frame so a sticky miss never makes DNA scroll away.
       const rectTop = canvas.getBoundingClientRect().top;
@@ -366,7 +366,8 @@ export function PortraitCloud() {
       drawFrame++;
       const n = dots.length;
       ensureProjected(n);
-      const opacityMul = (mobile ? (light ? 0.42 : 0.48) : 1) * zoneAlpha;
+      // Mobile was ~0.45 and looked "missing" on Android LCD / bright rooms.
+      const opacityMul = (mobile ? (light ? 0.78 : 0.88) : 1) * zoneAlpha;
       const sizeMul = light ? 1.2 : 1.1;
       const alphaMul = light ? 1.35 : 1.15;
 

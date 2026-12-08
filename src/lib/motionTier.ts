@@ -44,15 +44,19 @@ export function getMotionTier(): MotionTier {
   const smallPhone = shortSide > 0 && shortSide < 430;
 
   if (isAndroid()) {
-    // Adreno/Mali + this stack (DNA points + multi-WebGL + Lenis) needs
-    // the light path even on "flagship" Android — Apple GPU is the outlier.
-    cached = weakCpu || weakRam || smallPhone ? "low" : "medium";
+    // Keep Android off Lenis/`high` (compositor fights), but prefer
+    // `medium` so portfolio sand WebGL + DNA still run. Only very weak
+    // devices drop to static posters / light DNA.
+    cached = weakCpu && weakRam ? "low" : "medium";
     return cached;
   }
 
+  // Desktop (Windows/macOS/Linux): prefer `high`. Only demote clearly weak
+  // machines — many Windows laptops report 4–8 cores and still handle the
+  // sand shader fine; stripping them to static looked "broken".
   const coarse = window.matchMedia("(pointer: coarse)").matches;
-  if (coarse && (weakCpu || weakRam)) {
-    cached = "medium";
+  if (weakCpu && weakRam) {
+    cached = coarse || smallPhone ? "low" : "medium";
     return cached;
   }
   if (weakCpu || weakRam) {

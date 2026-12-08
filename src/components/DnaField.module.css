@@ -4,6 +4,7 @@
 
 /* Sticky viewport plane: helix stays put, content scrolls over it. */
 .pin {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 0;
@@ -13,6 +14,8 @@
   margin-bottom: -100vh;
   margin-bottom: -100dvh;
   pointer-events: none;
+  /* Promote compositor layer — helps sticky + canvas on Chrome Android. */
+  backface-visibility: hidden;
 }
 
 .content {
