@@ -1,6 +1,7 @@
 export type MotionTier = "high" | "medium" | "low";
 
 let cached: MotionTier | null = null;
+let sandSupport: boolean | null = null;
 
 export function isAndroid() {
   return typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
@@ -23,17 +24,76 @@ export function getMotionTier(): MotionTier {
   return cached;
 }
 
+const SAND_VERTEX = `
+attribute vec2 position;
+void main() {
+  gl_Position = vec4(position, 0., 1.);
+}`;
+
+const SAND_FRAGMENT_PROBE = `
+precision mediump float;
+void main() {
+  gl_FragColor = vec4(1., 0., 0., 1.);
+}`;
+
 /**
- * Portfolio sand WebGL — same path as iPhone whenever motion is allowed.
- * (Static posters only for reduced-motion / no WebGL.)
+ * One-shot WebGL capability probe. Previous code opened a fresh context per
+ * ProjectWarp (×4) and never released them — browsers cap ~8 contexts, so
+ * only the first tile kept a live GL path / cover upload.
  */
 export function canUseSandWebGL(tier: MotionTier = getMotionTier()): boolean {
   if (tier === "low") return false;
-  if (typeof document === "undefined") return true;
+  if (sandSupport !== null) return sandSupport;
+  if (typeof document === "undefined") {
+    sandSupport = true;
+    return true;
+  }
+
   try {
     const probe = document.createElement("canvas");
-    return !!probe.getContext("webgl");
+    probe.width = 4;
+    probe.height = 4;
+    const gl = probe.getContext("webgl", {
+      failIfMajorPerformanceCaveat: false,
+      powerPreference: "default",
+    });
+    if (!gl) {
+      sandSupport = false;
+      return false;
+    }
+
+    const compile = (type: number, src: string) => {
+      const sh = gl.createShader(type);
+      if (!sh) return null;
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    };
+
+    const vs = compile(gl.VERTEX_SHADER, SAND_VERTEX);
+    const fs = compile(gl.FRAGMENT_SHADER, SAND_FRAGMENT_PROBE);
+    let ok = false;
+    if (vs && fs) {
+      const prog = gl.createProgram();
+      if (prog) {
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        ok = !!gl.getProgramParameter(prog, gl.LINK_STATUS);
+        gl.deleteProgram(prog);
+      }
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    }
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    sandSupport = ok;
+    return ok;
   } catch {
+    sandSupport = false;
     return false;
   }
 }

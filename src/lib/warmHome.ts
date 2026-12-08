@@ -6,6 +6,7 @@
 
 import { logoParts } from "../data/logo";
 import { projects } from "../data/site";
+import { prefetchCover } from "./coverCache";
 import { isAndroid } from "./motionTier";
 
 const DNA_SRC = `${import.meta.env.BASE_URL}dna-helix.obj`;
@@ -20,31 +21,26 @@ export function isHomeWarm(): boolean {
   return warmDone;
 }
 
-function loadImage(src: string): Promise<void> {
+function loadLogo(src: string): Promise<void> {
   return new Promise((resolve) => {
     const img = new Image();
     img.decoding = "async";
-    img.onload = () => {
-      // decode() on mid Android can stall the main thread — skip it there.
-      if (!isAndroid() && typeof img.decode === "function") {
-        void img.decode().then(
-          () => resolve(),
-          () => resolve(),
-        );
-        return;
-      }
-      resolve();
-    };
+    img.onload = () => resolve();
     img.onerror = () => resolve();
     img.src = src;
   });
 }
 
-function homeImageUrls(): string[] {
+function homeCoverUrls(): string[] {
   const urls: string[] = [];
   for (const project of projects) {
     if (project.cover) urls.push(asset(project.cover));
   }
+  return [...new Set(urls)];
+}
+
+function homeLogoUrls(): string[] {
+  const urls: string[] = [];
   for (const part of logoParts) {
     urls.push(part.src, part.src2x);
   }
@@ -62,11 +58,12 @@ export function warmHome(onProgress?: (p: WarmProgress) => void): Promise<void> 
   if (warmPromise) return warmPromise;
 
   warmPromise = (async () => {
-    const images = homeImageUrls();
     const android = isAndroid();
-    // Android: covers only, sequential — avoid saturating Chrome + GPU.
-    // Desktop: covers + DNA fetch in parallel.
-    const jobs: Array<() => Promise<void>> = images.map((src) => () => loadImage(src));
+    // Covers go through coverCache so ProjectWarp reuses the same decode.
+    const jobs: Array<() => Promise<void>> = [
+      ...homeCoverUrls().map((src) => () => prefetchCover(src)),
+      ...homeLogoUrls().map((src) => () => loadLogo(src)),
+    ];
     if (!android) {
       jobs.push(() =>
         fetch(DNA_SRC)

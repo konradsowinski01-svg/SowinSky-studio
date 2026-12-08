@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { onVelocity } from "../lib/lenisStore";
+import { loadCoverImage } from "../lib/coverCache";
 import { canUseSandWebGL, canvasDpr, getMotionTier } from "../lib/motionTier";
 import { onPageActivity } from "../lib/pageActivity";
 import styles from "./ProjectWarp.module.css";
@@ -304,16 +305,6 @@ type Props = {
   imageSrc?: string;
 };
 
-function loadCover(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`cover failed: ${src}`));
-    img.src = src;
-  });
-}
-
 export function ProjectWarp({ title, index, imageSrc }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -356,7 +347,7 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
       const ro = new ResizeObserver(paint);
       ro.observe(el);
       if (imageSrc) {
-        loadCover(imageSrc)
+        loadCoverImage(imageSrc)
           .then((img) => {
             if (cancelled) return;
             cover = framedFrom(img);
@@ -381,29 +372,8 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
       return paintStaticOn(fresh);
     };
 
-    // Static poster on low tier and on Android / fragile GPUs (Mali-G72 on
-    // Galaxy A51 compiles the sand shader then draws jagged orange garbage).
+    // Single shared capability check — do NOT probe WebGL per tile (context cap).
     if (!canUseSandWebGL(tier)) {
-      return paintStaticOn(canvas);
-    }
-
-    // Probe on a throwaway canvas first — once this canvas gets a WebGL
-    // context it can never fall back to 2D (ANGLE / driver compile fails).
-    const sandOk = (() => {
-      const probe = document.createElement("canvas");
-      const pgl = probe.getContext("webgl", { failIfMajorPerformanceCaveat: false });
-      if (!pgl) return false;
-      const pv = compile(pgl, pgl.VERTEX_SHADER, VERTEX);
-      const pf = compile(pgl, pgl.FRAGMENT_SHADER, FRAGMENT);
-      if (!pv || !pf) return false;
-      const pp = pgl.createProgram();
-      if (!pp) return false;
-      pgl.attachShader(pp, pv);
-      pgl.attachShader(pp, pf);
-      pgl.linkProgram(pp);
-      return !!pgl.getProgramParameter(pp, pgl.LINK_STATUS);
-    })();
-    if (!sandOk) {
       return paintStaticOn(canvas);
     }
 
@@ -444,12 +414,16 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     uploadTexture(gl, texture, poster);
+
+    let drawOnce: (() => void) | null = null;
     if (imageSrc) {
-      loadCover(imageSrc)
+      loadCoverImage(imageSrc)
         .then((img) => {
           if (cancelled) return;
           cover = framedFrom(img);
           uploadTexture(gl, texture, cover);
+          // Ensure the new cover is on screen even before the next scroll kick.
+          drawOnce?.();
         })
         .catch(() => {});
     }
@@ -486,6 +460,32 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
     let intersectionRatio = 0;
     let cachedParentRect = { top: 0, height: 1, width: 1 };
 
+    const paintFrame = (now: number) => {
+      if (now - lastRectAt > 32) {
+        lastRectAt = now;
+        const parent = canvas.parentElement ?? canvas;
+        const r = parent.getBoundingClientRect();
+        cachedParentRect = { top: r.top, height: r.height, width: r.width };
+      }
+      const rect = cachedParentRect;
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(timeLocation, (now - start) / 1000);
+      gl.uniform1f(aspectLocation, rect.width / Math.max(1, rect.height));
+      gl.uniform1f(rectTopLocation, rect.top / innerHeight);
+      gl.uniform1f(rectHeightLocation, rect.height / innerHeight);
+      gl.uniform1f(velocityLocation, smoothVelocity);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    drawOnce = () => {
+      try {
+        paintFrame(performance.now());
+      } catch {
+        /* context lost */
+      }
+    };
+
     const render = (now: number) => {
       if (!active) {
         frame = 0;
@@ -504,22 +504,11 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
         frameSkip = 0;
       }
 
-      if (now - lastRectAt > 32) {
-        lastRectAt = now;
-        const parent = canvas.parentElement ?? canvas;
-        const r = parent.getBoundingClientRect();
-        cachedParentRect = { top: r.top, height: r.height, width: r.width };
-      }
-      const rect = cachedParentRect;
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(timeLocation, (now - start) / 1000);
-      gl.uniform1f(aspectLocation, rect.width / Math.max(1, rect.height));
-      gl.uniform1f(rectTopLocation, rect.top / innerHeight);
-      gl.uniform1f(rectHeightLocation, rect.height / innerHeight);
-      gl.uniform1f(velocityLocation, smoothVelocity);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      paintFrame(now);
     };
+
+    // First paint with poster so the tile isn't empty before cover arrives.
+    drawOnce();
 
     const kick = () => {
       if (active && !frame) frame = requestAnimationFrame(render);
