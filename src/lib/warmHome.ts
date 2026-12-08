@@ -1,10 +1,12 @@
 /**
- * Preload heavy home assets while #/w “Dotknij” / Preloader is on screen,
- * so reveal doesn't hitch on covers, DNA mesh, or a cold GPU.
+ * Prefetch home images (and lightly DNA) while the gate is up.
+ * Keep this cheap on Android — WebGL nudges + parallel decode froze Edge 50 Fusion
+ * so hard the black #/w screen never dismissed.
  */
 
 import { logoParts } from "../data/logo";
 import { projects } from "../data/site";
+import { isAndroid } from "./motionTier";
 
 const DNA_SRC = `${import.meta.env.BASE_URL}dna-helix.obj`;
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -23,7 +25,8 @@ function loadImage(src: string): Promise<void> {
     const img = new Image();
     img.decoding = "async";
     img.onload = () => {
-      if (typeof img.decode === "function") {
+      // decode() on mid Android can stall the main thread — skip it there.
+      if (!isAndroid() && typeof img.decode === "function") {
         void img.decode().then(
           () => resolve(),
           () => resolve(),
@@ -34,30 +37,6 @@ function loadImage(src: string): Promise<void> {
     };
     img.onerror = () => resolve();
     img.src = src;
-  });
-}
-
-function nudgeGpu(): Promise<void> {
-  return new Promise((resolve) => {
-    try {
-      const canvas = document.createElement("canvas");
-      canvas.width = 8;
-      canvas.height = 8;
-      const gl = canvas.getContext("webgl", {
-        alpha: true,
-        antialias: false,
-        powerPreference: "default",
-      });
-      if (gl) {
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
-      }
-    } catch {
-      /* ignore */
-    }
-    // Yield so decode/layout work can land before reveal.
-    requestAnimationFrame(() => resolve());
   });
 }
 
@@ -73,8 +52,7 @@ function homeImageUrls(): string[] {
 }
 
 /**
- * Idempotent. Safe to call from CardIntro + Preloader + App.
- * Always resolves (errors are swallowed) so reveal never hangs.
+ * Idempotent. Always resolves so reveal never hangs.
  */
 export function warmHome(onProgress?: (p: WarmProgress) => void): Promise<void> {
   if (warmDone) {
@@ -85,30 +63,47 @@ export function warmHome(onProgress?: (p: WarmProgress) => void): Promise<void> 
 
   warmPromise = (async () => {
     const images = homeImageUrls();
-    const jobs: Array<() => Promise<void>> = [
-      ...images.map((src) => () => loadImage(src)),
-      () =>
+    const android = isAndroid();
+    // Android: covers only, sequential — avoid saturating Chrome + GPU.
+    // Desktop: covers + DNA fetch in parallel.
+    const jobs: Array<() => Promise<void>> = images.map((src) => () => loadImage(src));
+    if (!android) {
+      jobs.push(() =>
         fetch(DNA_SRC)
-          .then((r) => r.text())
+          .then((r) => r.arrayBuffer())
           .then(() => undefined)
           .catch(() => undefined),
-      () => nudgeGpu(),
-    ];
-    const total = jobs.length;
+      );
+    }
+
+    const total = Math.max(1, jobs.length);
     let done = 0;
     const bump = () => {
       done += 1;
       onProgress?.({ done, total });
     };
 
-    // Parallel — browser HTTP/2 multiplexes; keep main thread free via promises.
-    await Promise.all(
-      jobs.map((job) =>
-        job().then(bump, () => {
-          bump();
-        }),
-      ),
-    );
+    if (android) {
+      for (const job of jobs) {
+        try {
+          await job();
+        } catch {
+          /* ignore */
+        }
+        bump();
+        // Yield between images so CardIntro timers / tap stay responsive.
+        await new Promise<void>((r) => window.setTimeout(r, 0));
+      }
+    } else {
+      await Promise.all(
+        jobs.map((job) =>
+          job().then(bump, () => {
+            bump();
+          }),
+        ),
+      );
+    }
+
     warmDone = true;
     onProgress?.({ done: total, total });
   })();
@@ -118,10 +113,11 @@ export function warmHome(onProgress?: (p: WarmProgress) => void): Promise<void> 
 
 /** Wait for warm, but never block reveal longer than `ms`. */
 export function warmHomeOrTimeout(ms = 2200): Promise<void> {
+  const budget = isAndroid() ? Math.min(ms, 600) : ms;
   return Promise.race([
     warmHome(),
     new Promise<void>((resolve) => {
-      window.setTimeout(resolve, ms);
+      window.setTimeout(resolve, budget);
     }),
   ]);
 }

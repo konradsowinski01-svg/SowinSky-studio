@@ -55,12 +55,20 @@ export function CardIntro({ onReveal, onDone }: Props) {
       setDoneTyping(true);
       later(() => {
         if (cancelled) return;
-        // Hold the black gate until home is warm (or timeout) so reveal is smooth.
-        void warmHomeOrTimeout(2200).then(() => {
-          if (cancelled) return;
+        let left = false;
+        const go = () => {
+          if (cancelled || left) return;
+          left = true;
           setLeaving(true);
           onReveal();
           later(onDone, FADE_MS);
+        };
+        // Hard failsafe: always leave the black gate even if warm/promises stall.
+        const failsafe = window.setTimeout(go, 3500);
+        timers.push(failsafe);
+        void warmHomeOrTimeout(2200).then(() => {
+          window.clearTimeout(failsafe);
+          go();
         });
       }, hold);
     };

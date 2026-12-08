@@ -14,14 +14,18 @@ import { Work } from "./components/Work";
 import { useLenis } from "./hooks/useLenis";
 import { usePageMotion } from "./hooks/usePageMotion";
 import { getLenis } from "./lib/lenisStore";
+import { isAndroid } from "./lib/motionTier";
 import { isCardEntry, useRoute } from "./lib/router";
 import { warmHome } from "./lib/warmHome";
 import styles from "./App.module.css";
 
 export default function App() {
   const cardEntry = useRef(isCardEntry()).current;
-  /** Systemy (Lenis, motion, WebGL) — na #/w od razu pod czarnym intro. */
-  const [booted, setBooted] = useState(cardEntry);
+  // Android #/w: do NOT mount HeroWave / Work WebGL under the black gate —
+  // Edge 50 Fusion froze so hard the intro never dismissed.
+  const warmUnderGate = cardEntry && !isAndroid();
+  /** Systemy (Lenis, motion, WebGL) — na iOS/desktop #/w od razu pod czarnym intro. */
+  const [booted, setBooted] = useState(warmUnderGate);
   /** Wizualny reveal home (fade z intro). */
   const [ready, setReady] = useState(false);
   const [showIntro, setShowIntro] = useState(true);
@@ -111,8 +115,8 @@ export default function App() {
           <AboutPage />
         ) : (
           <main id="main">
-            {/* Boot wave under the black gate so the first paint isn't a cold ShaderMount. */}
-            <Hero effectsReady={booted} />
+            {/* Wave only after reveal — mounting ShaderMount under #/w froze mid Android. */}
+            <Hero effectsReady={ready} />
             <DnaField>
               <Work />
               <About />

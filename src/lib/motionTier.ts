@@ -14,7 +14,7 @@ function isIOSLike() {
   return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
 }
 
-function isAndroid() {
+export function isAndroid() {
   return typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
 }
 
@@ -32,24 +32,24 @@ function readGpuRenderer(): string | null {
   }
 }
 
-/** Mid-range Mali / old Adreno: shader links, then draws jagged orange garbage. */
+/** Mid-range chips: shader links, then jagged garbage or freezes Chrome (A51, Edge 50 Fusion). */
 function isFragileGpu(renderer: string): boolean {
   if (/mali-g?(71|72|51|52|31|76|77)\b/.test(renderer)) return true;
   if (/mali-t\d/.test(renderer)) return true;
-  if (/adreno \(tm\) (3\d{2}|4\d{2}|5[0-3]\d)\b/.test(renderer)) return true;
+  // Adreno through 5xx, early 6xx, and 710–725 (SD 7s Gen 2 / Edge 50 Fusion).
+  if (/adreno \(tm\) (3\d{2}|4\d{2}|5\d{2}|6[0-3]\d|71\d|72\d)\b/.test(renderer)) return true;
   return false;
 }
 
-/** Flagship / upper-mid Android GPUs that handle the sand smear path. */
+/** True flagship Android GPUs only — mid “7xx” like Adreno 710 still melts / glitches. */
 function isStrongAndroidGpu(renderer: string): boolean {
-  // Adreno 640+ / 7xx / 8xx (SD 855 → 8 Gen)
-  if (/adreno \(tm\) (6[4-9]\d|[7-9]\d{2}|[1-9]\d{3})\b/.test(renderer)) return true;
-  // Mali-G78 / G710+ / Immortalis (S21, Pixel 6+, Dimensity flagships)
+  // Adreno 640–650 (older flagships) or 730+ (SD 8 Gen 1+)
+  if (/adreno \(tm\) (6[4-9]\d|7[3-9]\d|[8-9]\d{2}|[1-9]\d{3})\b/.test(renderer)) return true;
+  // Mali-G78 / G715+ / Immortalis (not every G71x mid-range)
   if (/mali-g7[89]\b/.test(renderer)) return true;
   if (/mali-g7[1-9]\d\b/.test(renderer)) return true;
   if (/mali-g[89]\d*\b/.test(renderer)) return true;
   if (/immortalis/.test(renderer)) return true;
-  // Samsung Xclipse (Exynos 2200+)
   if (/xclipse/.test(renderer)) return true;
   return false;
 }
