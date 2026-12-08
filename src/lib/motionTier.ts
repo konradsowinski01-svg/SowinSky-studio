@@ -3,6 +3,7 @@ export type MotionTier = "high" | "medium" | "low";
 type NavigatorMem = Navigator & { deviceMemory?: number };
 
 let cached: MotionTier | null = null;
+let sandWebGLCached: boolean | null = null;
 
 function isIOSLike() {
   if (typeof navigator === "undefined") return false;
@@ -14,6 +15,45 @@ function isIOSLike() {
 
 function isAndroid() {
   return typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
+}
+
+/** Mali / older Adreno often compile the sand shader then draw garbage (A51 etc.). */
+function isFragileGpu(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    const probe = document.createElement("canvas");
+    const gl = probe.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    if (!ext) return false;
+    const renderer = (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "").toLowerCase();
+    // Midgard / early Bifrost Mali, older Adreno — known broken smear/sand path.
+    if (/mali-g?(71|72|51|52|31|76|77)\b/.test(renderer)) return true;
+    if (/mali-t\d/.test(renderer)) return true;
+    if (/adreno \(tm\) (3\d{2}|4\d{2}|5[0-3]\d)\b/.test(renderer)) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Whether ProjectWarp should run the WebGL sand shader.
+ * Android mid-range (Galaxy A51 / Mali-G72) compiles fine but outputs jagged
+ * orange fringe + noise — prefer a clean 2D poster there.
+ */
+export function canUseSandWebGL(tier: MotionTier = getMotionTier()): boolean {
+  if (sandWebGLCached !== null) return sandWebGLCached && tier !== "low";
+  if (typeof window === "undefined") {
+    sandWebGLCached = true;
+    return tier !== "low";
+  }
+  if (isAndroid() || isFragileGpu()) {
+    sandWebGLCached = false;
+    return false;
+  }
+  sandWebGLCached = true;
+  return tier !== "low";
 }
 
 /**

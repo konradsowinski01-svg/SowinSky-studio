@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { onVelocity } from "../lib/lenisStore";
-import { canvasDpr, getMotionTier } from "../lib/motionTier";
+import { canUseSandWebGL, canvasDpr, getMotionTier } from "../lib/motionTier";
 import { onPageActivity } from "../lib/pageActivity";
 import styles from "./ProjectWarp.module.css";
 
@@ -381,9 +381,9 @@ export function ProjectWarp({ title, index, imageSrc }: Props) {
       return paintStaticOn(fresh);
     };
 
-    // Low / reduced-motion: static poster. Medium + high get WebGL sand
-    // (Android was high-only before — sand never ran and looked broken).
-    if (tier === "low") {
+    // Static poster on low tier and on Android / fragile GPUs (Mali-G72 on
+    // Galaxy A51 compiles the sand shader then draws jagged orange garbage).
+    if (!canUseSandWebGL(tier)) {
       return paintStaticOn(canvas);
     }
 

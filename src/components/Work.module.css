@@ -4,6 +4,13 @@
   padding: clamp(120px, 18vw, 220px) var(--gutter) clamp(220px, 30vw, 380px);
 }
 
+@media (max-width: 809.98px) {
+  .work {
+    /* Clear fixed topbar + avoid logo sitting on “Wybrane prace”. */
+    padding-top: clamp(88px, 22vw, 140px);
+  }
+}
+
 .head {
   display: flex;
   align-items: flex-end;
