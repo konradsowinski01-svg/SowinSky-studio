@@ -3,7 +3,8 @@ export type MotionTier = "high" | "medium" | "low";
 type NavigatorMem = Navigator & { deviceMemory?: number };
 
 let cached: MotionTier | null = null;
-let sandWebGLCached: boolean | null = null;
+/** Cached GPU sand capability (independent of motion tier). */
+let sandGpuOk: boolean | null = null;
 
 function isIOSLike() {
   if (typeof navigator === "undefined") return false;
@@ -17,43 +18,84 @@ function isAndroid() {
   return typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
 }
 
-/** Mali / older Adreno often compile the sand shader then draw garbage (A51 etc.). */
-function isFragileGpu(): boolean {
-  if (typeof document === "undefined") return false;
+function readGpuRenderer(): string | null {
+  if (typeof document === "undefined") return null;
   try {
     const probe = document.createElement("canvas");
     const gl = probe.getContext("webgl");
-    if (!gl) return true;
+    if (!gl) return null;
     const ext = gl.getExtension("WEBGL_debug_renderer_info");
-    if (!ext) return false;
-    const renderer = (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "").toLowerCase();
-    // Midgard / early Bifrost Mali, older Adreno — known broken smear/sand path.
-    if (/mali-g?(71|72|51|52|31|76|77)\b/.test(renderer)) return true;
-    if (/mali-t\d/.test(renderer)) return true;
-    if (/adreno \(tm\) (3\d{2}|4\d{2}|5[0-3]\d)\b/.test(renderer)) return true;
-    return false;
+    if (!ext) return "";
+    return String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "").toLowerCase();
   } catch {
+    return null;
+  }
+}
+
+/** Mid-range Mali / old Adreno: shader links, then draws jagged orange garbage. */
+function isFragileGpu(renderer: string): boolean {
+  if (/mali-g?(71|72|51|52|31|76|77)\b/.test(renderer)) return true;
+  if (/mali-t\d/.test(renderer)) return true;
+  if (/adreno \(tm\) (3\d{2}|4\d{2}|5[0-3]\d)\b/.test(renderer)) return true;
+  return false;
+}
+
+/** Flagship / upper-mid Android GPUs that handle the sand smear path. */
+function isStrongAndroidGpu(renderer: string): boolean {
+  // Adreno 640+ / 7xx / 8xx (SD 855 → 8 Gen)
+  if (/adreno \(tm\) (6[4-9]\d|[7-9]\d{2}|[1-9]\d{3})\b/.test(renderer)) return true;
+  // Mali-G78 / G710+ / Immortalis (S21, Pixel 6+, Dimensity flagships)
+  if (/mali-g7[89]\b/.test(renderer)) return true;
+  if (/mali-g7[1-9]\d\b/.test(renderer)) return true;
+  if (/mali-g[89]\d*\b/.test(renderer)) return true;
+  if (/immortalis/.test(renderer)) return true;
+  // Samsung Xclipse (Exynos 2200+)
+  if (/xclipse/.test(renderer)) return true;
+  return false;
+}
+
+function sandGpuCapable(): boolean {
+  if (sandGpuOk !== null) return sandGpuOk;
+  if (typeof window === "undefined") {
+    sandGpuOk = true;
+    return true;
+  }
+
+  const renderer = readGpuRenderer();
+  // No WebGL at all → static posters.
+  if (renderer === null) {
+    sandGpuOk = false;
     return false;
   }
+
+  if (renderer && isFragileGpu(renderer)) {
+    sandGpuOk = false;
+    return false;
+  }
+
+  if (isAndroid()) {
+    const cores = navigator.hardwareConcurrency || 0;
+    const mem = (navigator as NavigatorMem).deviceMemory;
+    // Privacy-blocked renderer string: only trust clearly strong devices.
+    const gpuOk = renderer ? isStrongAndroidGpu(renderer) : false;
+    const ramOk = typeof mem !== "number" || mem >= 6;
+    const cpuOk = cores >= 8;
+    sandGpuOk = gpuOk && ramOk && cpuOk;
+    return sandGpuOk;
+  }
+
+  sandGpuOk = true;
+  return true;
 }
 
 /**
  * Whether ProjectWarp should run the WebGL sand shader.
- * Android mid-range (Galaxy A51 / Mali-G72) compiles fine but outputs jagged
- * orange fringe + noise — prefer a clean 2D poster there.
+ * Strong Android (Adreno 640+ / Mali-G78+ / Xclipse) gets sand; A51-class
+ * stays on clean 2D posters.
  */
 export function canUseSandWebGL(tier: MotionTier = getMotionTier()): boolean {
-  if (sandWebGLCached !== null) return sandWebGLCached && tier !== "low";
-  if (typeof window === "undefined") {
-    sandWebGLCached = true;
-    return tier !== "low";
-  }
-  if (isAndroid() || isFragileGpu()) {
-    sandWebGLCached = false;
-    return false;
-  }
-  sandWebGLCached = true;
-  return tier !== "low";
+  if (tier === "low") return false;
+  return sandGpuCapable();
 }
 
 /**
