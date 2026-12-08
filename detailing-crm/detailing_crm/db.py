@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS contacts (
     notes TEXT,
     car_score INTEGER NOT NULL DEFAULT 0,
     top_car TEXT,
+    iphone_name TEXT,
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -76,4 +77,6 @@ def init_db(conn: sqlite3.Connection) -> None:
         )
     if "top_car" not in cols:
         conn.execute("ALTER TABLE contacts ADD COLUMN top_car TEXT")
+    if "iphone_name" not in cols:
+        conn.execute("ALTER TABLE contacts ADD COLUMN iphone_name TEXT")
     conn.commit()

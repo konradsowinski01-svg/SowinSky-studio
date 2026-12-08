@@ -171,8 +171,9 @@ def export_csv(out_path: Path | None = None, db_path: Path | None = None) -> Pat
 
     rows = conn.execute(
         """
-        SELECT phone_e164, suggested_name, display_name, cars, top_car, car_score,
-               services, visit_count, first_visit, last_visit, sample_titles, notes
+        SELECT phone_e164, suggested_name, display_name, iphone_name, cars, top_car,
+               car_score, services, visit_count, first_visit, last_visit,
+               sample_titles, notes
         FROM contacts
         ORDER BY car_score DESC, visit_count DESC, last_visit DESC
         """
@@ -183,6 +184,7 @@ def export_csv(out_path: Path | None = None, db_path: Path | None = None) -> Pat
         "phone_e164",
         "suggested_name",
         "display_name",
+        "iphone_name",
         "cars",
         "top_car",
         "car_score",
