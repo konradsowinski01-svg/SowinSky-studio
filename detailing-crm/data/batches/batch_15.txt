@@ -1,0 +1,22 @@
+Paczka 15/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48538204966  Klient · Nissan juke · 1 wizyty · ost. 2  Nissan juke
+[✓]  2. +48608111139  Dominika Wozniak Audi A4b8  Audi a4b8
+[✓]  3. +48792259858  Klient · Toyota auris · 1 wizyty · ost.   Toyota auris
+[✓]  4. +48725222336  Klient · Saab 93 · 1 wizyty · ost. 2022-  Saab 93
+[✓]  5. +48605034418  Insignia  
+[✓]  6. +48506045460  Klient · Ford · 1 wizyty · ost. 2022-11  Ford
+[✓]  7. +48781337865  Klient · Ford mondeo · 1 wizyty · ost. 2  Ford mondeo
+[✓]  8. +48886681908  Klient · Volvo s40 · 1 wizyty · ost. 202  Volvo s40
+[✓]  9. +48603895288  Klient · Ford · 1 wizyty · ost. 2022-10  Ford
+[✓] 10. +48733323333  Fabia  
+[✓] 11. +48510439055  Yaris  
+[✓] 12. +48575735693  Klient · Toyota yaris · 4 wizyty · ost.   Toyota uszczelk
+[✓] 13. +48502100223  Klient · Renault silnik · 2 wizyty · ost  Renault silnik
+[✓] 14. +48661745997  Wymiana  Hyundai ix35
+[✓] 15. +48795073318  Leon  
+[✓] 16. +48692408624  Klient · Golf · 1 wizyty · ost. 2022-09  Golf
+[✓] 17. +48721673652  Klient · Ford focus · 1 wizyty · ost. 20  Ford focus
+[✓] 18. +48531935250  Klient · Bmw e60 · 1 wizyty · ost. 2022-  Bmw e60
+[✓] 19. +48793579954  Klient · Bmw · 1 wizyty · ost. 2022-08  Bmw
+[✓] 20. +48601650050  Klient · Kia · 1 wizyty · ost. 2022-08  Kia

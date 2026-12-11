@@ -1,0 +1,22 @@
+Paczka 14/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48799210026  Klient · Toyota avensis · 1 wizyty · ost  Toyota avensis
+[✓]  2. +48509716285  Klient · 1 wizyty · ost. 2023-03  
+[✓]  3. +48792412483  Klient · audi a6c6 · 1 wizyty · ost. 202  audi a6c6
+[✓]  4. +48792021368  Klient · Volvo · 1 wizyty · ost. 2023-03  Volvo
+[✓]  5. +48531689298  Marcin  Renault megane
+[✓]  6. +48515682788  Michał Captiva Gniazdowskiego 6  
+[✓]  7. +48542344077  Bmw E34  
+[✓]  8. +48603255965  Klient · 1 wizyty · ost. 2023-03  
+[✓]  9. +48601190291  Klient · 1 wizyty · ost. 2023-02  
+[✓] 10. +48503733338  Klient · Ford focus · 2 wizyty · ost. 20  Ford focus
+[✓] 11. +48726587027  Klient · Ford cmax · 1 wizyty · ost. 202  Ford cmax
+[✓] 12. +48600995066  Tiguan  
+[✓] 13. +48609618514  Klient · Peugeot 307 · 1 wizyty · ost. 2  Peugeot 307
+[✓] 14. +48663797207  Piotr  Bmw
+[✓] 15. +48883804730  Klient · 1 wizyty · ost. 2022-12  
+[✓] 16. +48728197223  Klient · 1 wizyty · ost. 2022-12  
+[✓] 17. +48668126293  Klient · 1 wizyty · ost. 2022-11  
+[✓] 18. +48505032680  Klient · Renault megane · 2 wizyty · ost  Ford focus
+[✓] 19. +48605205814  Klient · bmw x2 · 1 wizyty · ost. 2022-1  bmw x2
+[✓] 20. +48883758474  Klient · Ford · 1 wizyty · ost. 2022-11  Ford

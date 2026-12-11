@@ -1,0 +1,22 @@
+Paczka 10/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48667862980  Klient · Audi a6 · 1 wizyty · ost. 2024-  Audi a6
+[✓]  2. +48491521770  Klient · Mercedes · 1 wizyty · ost. 2024  Mercedes
+[✓]  3. +48501217743  Klient · 1 wizyty · ost. 2024-03  
+[✓]  4. +48798714846  Klient · Audi a4b6 · 1 wizyty · ost. 202  Audi a4b6
+[✓]  5. +48604950370  Klient · Honda jazz · 1 wizyty · ost. 20  Honda jazz
+[✓]  6. +48607408622  Reflektory  golf
+[✓]  7. +48663405722  Insignia  
+[✓]  8. +48783211558  Klient · Seat Leon · 1 wizyty · ost. 202  Seat Leon
+[✓]  9. +48535970363  Klient · Golf · 3 wizyty · ost. 2024-02  Golf
+[✓] 10. +48603083139  Klient · Toyota reflekto · 1 wizyty · os  Toyota reflekto
+[✓] 11. +48697546859  Klient · 1 wizyty · ost. 2024-01  
+[✓] 12. +48797007193  Klient · Mini · 1 wizyty · ost. 2024-01  Mini
+[✓] 13. +48531699930  Klient · Mazda · 1 wizyty · ost. 2023-12  Mazda
+[✓] 14. +48509163667  Klient · Kia · 1 wizyty · ost. 2023-12  Kia
+[✓] 15. +48880561443  Reflektory  mercedes Jacek
+[✓] 16. +48502291459  Daniel Komorowski  Jeep
+[✓] 17. +48602211859  Klient · Toyota camry · 1 wizyty · ost.   Toyota camry
+[✓] 18. +48662266344  Klient · Bmw · 1 wizyty · ost. 2023-11  Bmw
+[✓] 19. +48602639467  Klient · Ford mondeo · 3 wizyty · ost. 2  bmw
+[✓] 20. +48791811410  Klient · Volvo xc · 1 wizyty · ost. 2023  Volvo xc

@@ -1,0 +1,16 @@
+Paczka 18/18 — 14 numerów
+----------------------------------------
+[✓]  1. +48601678038  Klient · Astra · 1 wizyty · ost. 2021-11  Astra
+[✓]  2. +48601292829  Klient · Ford fiesta · 1 wizyty · ost. 2  Ford fiesta
+[✓]  3. +48601055087  Kramarski Volvo  volvo xc90
+[✓]  4. +48724544827  Klient · BMW e60 · 1 wizyty · ost. 2021-  BMW e60
+[✓]  5. +48666037957  Talisman  
+[✓]  6. +48502907115  Klient · Mercedes s500 · 1 wizyty · ost.  Mercedes s500
+[✓]  7. +48886272253  Klient · BMW x3 · 1 wizyty · ost. 2021-1  BMW x3
+[✓]  8. +48791142785  Klient · Astra h · 1 wizyty · ost. 2021-  Astra h
+[✓]  9. +48602448491  Ciocia Ula Urbaczewska  Mazda cx
+[✓] 10. +48576160394  Marcin Astra H Gtc  Astra kompleks
+[✓] 11. +48661397048  Kąty  
+[✓] 12. +48791821010  Osmol  
+[✓] 13. +48668183547  Tomek  Ford mondeo
+[✓] 14. +48605722927  Sobocinski  Passat

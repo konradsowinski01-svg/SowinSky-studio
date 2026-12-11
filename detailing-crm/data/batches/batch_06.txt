@@ -1,0 +1,22 @@
+Paczka 6/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48661828801  Klient · Audi a3 · 1 wizyty · ost. 2024-  Audi a3
+[✓]  2. +48665492585  Kadjar  
+[✓]  3. +48796333583  Klient · Cupra · 6 wizyty · ost. 2024-12  Mercedes gl550
+[✓]  4. +48535850419  Reflektory  bmw
+[✓]  5. +48505870922  Quashai  
+[✓]  6. +48796750703  Reflektor  
+[✓]  7. +48660453036  Klient · Bmw x1 · 1 wizyty · ost. 2024-1  Bmw x1
+[✓]  8. +48798355753  Klient · 1 wizyty · ost. 2024-11  
+[✓]  9. +48669490714  Klient · Audi a6 · 1 wizyty · ost. 2024-  Audi a6
+[✓] 10. +48609723142  Klient · Golf · 1 wizyty · ost. 2024-11  Golf
+[✓] 11. +48663779102  Vitara  
+[✓] 12. +48669288481  Klient · Bmw · 1 wizyty · ost. 2024-11  Bmw
+[✓] 13. +48667631365  Klient · Nissan quashkay · 1 wizyty · os  Nissan quashkay
+[✓] 14. +48886481045  Klient · 1 wizyty · ost. 2024-11  
+[✓] 15. +48884867460  Combo  
+[✓] 16. +48606835658  Bartłomiej Jakóbczak  Mercedes a
+[✓] 17. +48695002006  Klient · Fiat punto · 2 wizyty · ost. 20  Fiat punto
+[✓] 18. +48603284692  Marcin Pulp Fiction  
+[✓] 19. +48695896046  Klient · renault captur · 1 wizyty · ost  renault captur
+[✓] 20. +48723222232  Klient · Opel zafira · 1 wizyty · ost. 2  Opel zafira

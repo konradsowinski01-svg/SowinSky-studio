@@ -1,0 +1,22 @@
+Paczka 1/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48781134449  Klient · superb · 3 wizyty · ost. 2026-1  Volvo
+[✓]  2. +48602170877  Skala  octavia
+[✓]  3. +48503151322  Stokfisz Garaz 6 Mieszkanie 17 Gniazdows  
+[✓]  4. +48573120971  Sąsiad  Ford focus
+[✓]  5. +48785879711  Klient · Skoda · 2 wizyty · ost. 2026-09  Skoda
+[✓]  6. +48663693151  Klient · Peugeot 508 · 8 wizyty · ost. 2  Peugeot 508
+[✓]  7. +48609943316  Klient · Volvo v90 · 1 wizyty · ost. 202  Volvo v90
+[✓]  8. +48886628526  Klient · Toyota rav · 1 wizyty · ost. 20  Toyota rav
+[✓]  9. +48607305667  Yaris  
+[✓] 10. +48667565726  Klient · Audi a6 · 5 wizyty · ost. 2026-  audi a7
+[✓] 11. +48791356054  Klient · Volvo regenera · 1 wizyty · ost  Volvo regenera
+[✓] 12. +48790670412  Klient · Opel meriva · 1 wizyty · ost. 2  Opel meriva
+[✓] 13. +48603418497  Klient · 1 wizyty · ost. 2026-01  
+[✓] 14. +48797127501  Impregnacja  Superb sk
+[✓] 15. +48660028062  Scenic  
+[✓] 16. +48793930415  Klient · Ford Mondeo · 1 wizyty · ost. 2  Ford Mondeo
+[✓] 17. +48694990738  Jarek  sportage
+[✓] 18. +48693131971  E92  
+[✓] 19. +48728957792  Klient · Bmw e65 · 1 wizyty · ost. 2025-  Bmw e65
+[✓] 20. +48603473529  Klient · Skoda scala · 1 wizyty · ost. 2  Skoda scala

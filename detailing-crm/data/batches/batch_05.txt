@@ -1,0 +1,22 @@
+Paczka 5/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48693343732  Klient · Audi naprawa · 2 wizyty · ost.   Audi naprawa
+[✓]  2. +48785646000  Klient · Volvo xc90 · 1 wizyty · ost. 20  Volvo xc90
+[✓]  3. +48508352356  Klient · Opel Mokka · 1 wizyty · ost. 20  Opel Mokka
+[✓]  4. +48536055193  Mercedes Cls Bialy Marcin Chyba Handlarz  mercedes pod
+[✓]  5. +48502249505  Klient · Hyundai kona · 1 wizyty · ost.   Hyundai kona
+[✓]  6. +48794177247  Wydechy  
+[✓]  7. +48602216585  Klient · Mini one · 2 wizyty · ost. 2025  Mini one
+[✓]  8. +48668308877  Klient · 1 wizyty · ost. 2025-03  
+[✓]  9. +48884807460  Klient · Range Rover · 2 wizyty · ost. 2  Range Rover
+[✓] 10. +48734855013  Klient · Passat · 2 wizyty · ost. 2025-0  Passat
+[✓] 11. +48534734534  Klient · Subaru 150z · 1 wizyty · ost. 2  Subaru 150z
+[✓] 12. +48696477138  Glc  Mercedes
+[✓] 13. +48601262596  Klient · Toyota Auris · 1 wizyty · ost.   Toyota Auris
+[✓] 14. +48509987938  Klient · superb · 2 wizyty · ost. 2025-0  superb
+[✓] 15. +48783966489  Klient · Ford kuga · 1 wizyty · ost. 202  Ford kuga
+[✓] 16. +48539957902  Klient · Volvo xc90 · 1 wizyty · ost. 20  Volvo xc90
+[✓] 17. +48882090117  Klient · Superb · 1 wizyty · ost. 2025-0  Superb
+[✓] 18. +48516069035  Klient · Bmw e92 · 7 wizyty · ost. 2025-  Bmw e92
+[✓] 19. +48500026425  Mokka  
+[✓] 20. +48602228419  Klient · skoda · 1 wizyty · ost. 2025-01  skoda

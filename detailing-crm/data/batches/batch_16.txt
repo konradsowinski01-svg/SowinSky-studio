@@ -1,0 +1,22 @@
+Paczka 16/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48491766266  Klient · Honda CR-v · 1 wizyty · ost. 20  Honda CR-v
+[✓]  2. +48609552710  Klient · 1 wizyty · ost. 2022-08  
+[✓]  3. +48884129767  Klient · Audi q3 · 1 wizyty · ost. 2022-  Audi q3
+[✓]  4. +48503356545  Agnieszka Sasiadka Juke Biały  Nissan juke
+[✓]  5. +48782347428  Klient · Citroen c5 · 1 wizyty · ost. 20  Citroen c5
+[✓]  6. +48604630383  Klient · Cupra formento · 1 wizyty · ost  Cupra formento
+[✓]  7. +48725166585  Klient · Dacia · 1 wizyty · ost. 2022-07  Dacia
+[✓]  8. +48722084251  Kacpeer96  audi a3
+[✓]  9. +48604686866  Klient · Fiat grand · 1 wizyty · ost. 20  Fiat grand
+[✓] 10. +48723007101  Klient · Audi a6 · 1 wizyty · ost. 2022-  Audi a6
+[✓] 11. +48730704685  Klient · Mercedes · 3 wizyty · ost. 2022  Mercedes
+[✓] 12. +48796302735  Laguna  
+[✓] 13. +48660851022  Klient · Opel corsa · 1 wizyty · ost. 20  Opel corsa
+[✓] 14. +48607869880  Asia Kwas  golf
+[✓] 15. +48786872623  Klient · BMW f10 · 1 wizyty · ost. 2022-  BMW f10
+[✓] 16. +48517167426  Klient · Renault master · 2 wizyty · ost  Range rover in
+[✓] 17. +48726732077  Mikra  
+[✓] 18. +48793016743  Klient · 1 wizyty · ost. 2022-06  
+[✓] 19. +48666695502  Klient · Honda jazz · 2 wizyty · ost. 20  Honda jazz
+[✓] 20. +48500551656  Klient · Audi · 1 wizyty · ost. 2022-06  Audi

@@ -1,0 +1,22 @@
+Paczka 13/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48660486061  Klient · Mazda · 1 wizyty · ost. 2023-06  Mazda
+[✓]  2. +48530078423  Klient · Hyundai i40 · 1 wizyty · ost. 2  Hyundai i40
+[✓]  3. +48534343436  Adam Cyprianka  Mercedes
+[✓]  4. +48530630001  Klient · Toyota auris · 1 wizyty · ost.   Toyota auris
+[✓]  5. +48666183905  Klient · Volvo xc90 · 1 wizyty · ost. 20  Volvo xc90
+[✓]  6. +48698206955  Klient · Honda · 1 wizyty · ost. 2023-05  Honda
+[✓]  7. +48505806001  Błażej Zlote E90  Bmw f10
+[✓]  8. +48605201135  Klient · Mazda rx5 · 3 wizyty · ost. 202  Mazda rx5
+[✓]  9. +48693532433  Maciej Sarżaliński  Bmw f30
+[✓] 10. +48663862877  Kuba Kuba  Ford mondeo
+[✓] 11. +48793105609  Klient · 1 wizyty · ost. 2023-05  
+[✓] 12. +48693703157  Klient · Citroen c5 · 1 wizyty · ost. 20  Citroen c5
+[✓] 13. +48783494544  Klient · Honda crv · 1 wizyty · ost. 202  Honda crv
+[✓] 14. +48695897931  Wymiana  audi a4b7
+[✓] 15. +48794944864  Naprawa  audi a4b6
+[✓] 16. +48577269416  Mpiwonska  
+[✓] 17. +48603396746  Klient · audi · 1 wizyty · ost. 2023-04  audi
+[✓] 18. +48791905824  Klient · Dodge jurney · 1 wizyty · ost.   Dodge jurney
+[✓] 19. +48726295294  Klient · corolla · 1 wizyty · ost. 2023-  corolla
+[✓] 20. +48576195544  Wiktoria  astra h

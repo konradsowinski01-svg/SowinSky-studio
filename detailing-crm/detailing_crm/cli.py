@@ -8,10 +8,12 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .batches import make_batches, mark_sent, phones_for_batch
 from .calendar_export import export_and_store, list_calendar_names
 from .contacts import export_csv, rebuild_contacts, stats
 from .db import default_db_path
 from .parser import parse_title
+from .sms import preview_batch, send_batch
 
 
 def _cmd_calendars(_: argparse.Namespace) -> int:
@@ -137,7 +139,89 @@ def build_parser() -> argparse.ArgumentParser:
     pipe.add_argument("--out", default="")
     pipe.set_defaults(func=_cmd_pipeline)
 
+    bat = sub.add_parser("batches", help="Split contacts into batch_XX.csv (default 20)")
+    bat.add_argument("--size", type=int, default=20, help="Contacts per batch (default 20)")
+    bat.set_defaults(func=_cmd_batches)
+
+    ms = sub.add_parser(
+        "mark-sent",
+        help="Mark phones as sent (✓). Use --batch N or pass phone numbers.",
+    )
+    ms.add_argument("phones", nargs="*", help="Phone numbers +48…")
+    ms.add_argument("--batch", type=int, default=0, help="Mark whole batch number as sent")
+    ms.add_argument("--size", type=int, default=20, help="Batch size (default 20)")
+    ms.set_defaults(func=_cmd_mark_sent)
+
+    sms = sub.add_parser(
+        "sms",
+        help="Preview/send SMS for a batch via Messages (iPhone). Default: dry-run.",
+    )
+    sms.add_argument("--batch", type=int, required=True, help="Batch number (1, 2, …)")
+    sms.add_argument("--size", type=int, default=20, help="Batch size (default 20)")
+    sms.add_argument(
+        "--send",
+        action="store_true",
+        help="Really send (otherwise dry-run only)",
+    )
+    sms.add_argument("--delay-min", type=float, default=8.0, help="Min pause between SMS (s)")
+    sms.add_argument("--delay-max", type=float, default=18.0, help="Max pause between SMS (s)")
+    sms.set_defaults(func=_cmd_sms)
+
     return p
+
+
+def _cmd_batches(args: argparse.Namespace) -> int:
+    n, batches, out_dir = make_batches(batch_size=args.size, db_path=Path(args.db) if args.db else None)
+    print(f"Contacts: {n}")
+    print(f"Batches: {batches} × {args.size}")
+    print(f"Folder: {out_dir}")
+    print(f"Index:  {out_dir / 'INDEX.md'}")
+    print(f"Main:   {Path(args.db).parent / 'contacts.csv' if args.db else 'data/contacts.csv'}")
+    return 0
+
+
+def _cmd_mark_sent(args: argparse.Namespace) -> int:
+    phones: list[str] = list(args.phones or [])
+    if args.batch:
+        phones.extend(
+            phones_for_batch(
+                args.batch,
+                db_path=Path(args.db) if args.db else None,
+                batch_size=args.size,
+            )
+        )
+    if not phones:
+        print("Podaj numery albo --batch N", file=sys.stderr)
+        return 1
+    updated = mark_sent(phones, db_path=Path(args.db) if args.db else None)
+    make_batches(batch_size=args.size, db_path=Path(args.db) if args.db else None)
+    print(f"Oznaczone ✓: {updated}")
+    return 0
+
+
+def _cmd_sms(args: argparse.Namespace) -> int:
+    db = Path(args.db) if args.db else None
+    preview_batch(args.batch, batch_size=args.size, db_path=db)
+    if not args.send:
+        print("\nTo był podgląd. Żeby wysłać:")
+        print(f"  python3 -m detailing_crm sms --batch {args.batch} --send")
+        send_batch(
+            args.batch,
+            do_send=False,
+            batch_size=args.size,
+            db_path=db,
+        )
+        return 0
+    print("\nSTART WYSYŁKI (--send)…")
+    ok, _already, failed = send_batch(
+        args.batch,
+        do_send=True,
+        batch_size=args.size,
+        delay_min=args.delay_min,
+        delay_max=args.delay_max,
+        db_path=db,
+    )
+    return 1 if failed and not ok else 0
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1,0 +1,22 @@
+Paczka 8/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48515308175  Klient · Toyota yaris · 3 wizyty · ost.   Toyota yaris
+[✓]  2. +48721424330  Klient · Passat b7 · 1 wizyty · ost. 202  Passat b7
+[✓]  3. +48737563826  Klient · ford fiesta · 1 wizyty · ost. 2  ford fiesta
+[✓]  4. +48509987288  Klient · Volvo xc60 · 1 wizyty · ost. 20  Volvo xc60
+[✓]  5. +48509602790  Klient · Passat one · 1 wizyty · ost. 20  Passat one
+[✓]  6. +48660430382  Gl220  
+[✓]  7. +48665577588  Arleta Mercedes  Mercedes
+[✓]  8. +48668340359  Klient · Peugeot 300 · 1 wizyty · ost. 2  Peugeot 300
+[✓]  9. +48506976464  Celysse  
+[✓] 10. +48502335828  E46  
+[✓] 11. +48669953221  Klient · Honda reflekto · 1 wizyty · ost  Honda reflekto
+[✓] 12. +48888675450  Klient · Chevrolet corvette · 1 wizyty ·  Chevrolet corvette
+[✓] 13. +48793969235  Berlingo  
+[✓] 14. +48605031355  Agnieszka Wojciechowska  Renault clio
+[✓] 15. +48533436633  Klient · Hyundai Tucson · 1 wizyty · ost  Hyundai Tucson
+[✓] 16. +48604361988  Klient · Lexus regenera · 3 wizyty · ost  Lexus regenera
+[✓] 17. +48608102905  Klient · Volvo one · 2 wizyty · ost. 202  Volvo one
+[✓] 18. +48663447978  Klient · Cupra formento · 1 wizyty · ost  Cupra formento
+[✓] 19. +48662240029  Reflektory  bmw
+[✓] 20. +48725124284  Klient · Audi q3 · 2 wizyty · ost. 2024-  Audi q3

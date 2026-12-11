@@ -1,0 +1,22 @@
+Paczka 11/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48791853651  Klient · golf · 2 wizyty · ost. 2023-11  golf
+[✓]  2. +48660638058  Klient · Toyota avensis · 1 wizyty · ost  Toyota avensis
+[✓]  3. +48605856019  Klient · bmw x5 · 1 wizyty · ost. 2023-1  bmw x5
+[✓]  4. +48604969722  Klient · Volvo xc · 1 wizyty · ost. 2023  Volvo xc
+[✓]  5. +48731249285  Seba Szymański  
+[✓]  6. +48790709050  Klient · Vw tiguan · 2 wizyty · ost. 202  superb
+[✓]  7. +48530191355  Klient · Audi wst · 2 wizyty · ost. 2023  Audi a6
+[✓]  8. +48609293991  Vectra  
+[✓]  9. +48698360289  Klient · Astra cabrio · 1 wizyty · ost.   Astra cabrio
+[✓] 10. +48693838738  Klient · Citroen c5 · 1 wizyty · ost. 20  Citroen c5
+[✓] 11. +48792771930  Montaż  toyota
+[✓] 12. +48601572040  Klient · Vw bora · 1 wizyty · ost. 2023-  Vw bora
+[✓] 13. +48609033908  Klient · Octavia · 1 wizyty · ost. 2023-  Octavia
+[✓] 14. +48600381132  Klient · 1 wizyty · ost. 2023-10  
+[✓] 15. +48605555382  Bus  Renault megane
+[✓] 16. +48604574576  +48 604 574 576  
+[✓] 17. +48575544602  Klient · golf · 1 wizyty · ost. 2023-09  golf
+[✓] 18. +48733834938  Klient · Honda bia · 1 wizyty · ost. 202  Honda bia
+[✓] 19. +48538861537  Klient · Hyundai przygoto · 1 wizyty · o  Hyundai przygoto
+[✓] 20. +48693637063  Klient · Octavia · 2 wizyty · ost. 2023-  Octavia

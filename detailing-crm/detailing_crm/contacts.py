@@ -13,6 +13,23 @@ from .db import connect, default_db_path, init_db
 from .parser import parse_title
 
 
+def blocklist_path() -> Path:
+    return Path(__file__).resolve().parent.parent / "data" / "blocklist_phones.txt"
+
+
+def load_blocklist() -> set[str]:
+    path = blocklist_path()
+    if not path.exists():
+        return set()
+    out: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        out.add(line)
+    return out
+
+
 @dataclass
 class ContactAgg:
     phone_e164: str
@@ -96,6 +113,8 @@ def rebuild_contacts(db_path: Path | None = None) -> int:
 
         if not phone:
             continue
+        if phone in load_blocklist():
+            continue
 
         agg = aggs.get(phone)
         if not agg:
@@ -169,39 +188,10 @@ def export_csv(out_path: Path | None = None, db_path: Path | None = None) -> Pat
     data_dir.mkdir(parents=True, exist_ok=True)
     dest = out_path or (data_dir / "contacts.csv")
 
-    rows = conn.execute(
-        """
-        SELECT phone_e164, suggested_name, display_name, iphone_name, cars, top_car,
-               car_score, services, visit_count, first_visit, last_visit,
-               sample_titles, notes
-        FROM contacts
-        ORDER BY car_score DESC, visit_count DESC, last_visit DESC
-        """
-    ).fetchall()
-    conn.close()
+    # Prefer batches helper (includes sms_sent checkmark column)
+    from .batches import export_with_status
 
-    fieldnames = [
-        "phone_e164",
-        "suggested_name",
-        "display_name",
-        "iphone_name",
-        "cars",
-        "top_car",
-        "car_score",
-        "services",
-        "visit_count",
-        "first_visit",
-        "last_visit",
-        "sample_titles",
-        "notes",
-    ]
-    with dest.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({k: row[k] for k in fieldnames})
-
-    return dest
+    return export_with_status(db_path=path)
 
 
 def stats(db_path: Path | None = None) -> dict[str, int]:

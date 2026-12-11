@@ -1,0 +1,22 @@
+Paczka 2/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48506164951  Klient · Kia · 1 wizyty · ost. 2025-11  Kia
+[✓]  2. +48601968715  Klient · Audi · 1 wizyty · ost. 2025-11  Audi
+[✓]  3. +48662238887  Klient · Hyundai kona · 2 wizyty · ost.   Hyundai kona
+[✓]  4. +48794355077  Klient · Mercedes · 9 wizyty · ost. 2025  Jaguar
+[✓]  5. +48604299006  Alfa Romeo  
+[✓]  6. +48606861504  Klient · octavia · 3 wizyty · ost. 2025-  octavia
+[✓]  7. +48604867971  Klient · Mercedes sk · 1 wizyty · ost. 2  Mercedes sk
+[✓]  8. +48791410881  Klient · Opel Insignia · 1 wizyty · ost.  Opel Insignia
+[✓]  9. +48665865699  Klient · Audi · 1 wizyty · ost. 2025-10  Audi
+[✓] 10. +48721360192  Klient · Audi · 1 wizyty · ost. 2025-10  Audi
+[✓] 11. +48503799258  Przygotowanie  Hyundai Tucson
+[✓] 12. +48660689225  Klient · 1 wizyty · ost. 2025-10  
+[✓] 13. +48691952830  Klient · Honda · 1 wizyty · ost. 2025-10  Honda
+[✓] 14. +48579220246  E30  
+[✓] 15. +48793215413  Klient · Volvo xc · 1 wizyty · ost. 2025  Volvo xc
+[✓] 16. +48692970253  Bejing  
+[✓] 17. +48502070887  Klient · 1 wizyty · ost. 2025-09  
+[✓] 18. +48530271519  Klient · Mercedes GL · 1 wizyty · ost. 2  Mercedes GL
+[✓] 19. +48666038025  Mama Pawcia Dzierzawskiego  
+[✓] 20. +48669587149  Klient · Passat b7 · 1 wizyty · ost. 202  Passat b7

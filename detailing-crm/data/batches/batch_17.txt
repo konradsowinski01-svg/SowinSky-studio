@@ -1,0 +1,22 @@
+Paczka 17/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48570239198  Klient · Audi a4b8 · 1 wizyty · ost. 202  Audi a4b8
+[✓]  2. +48732940177  Klient · Ford focus · 1 wizyty · ost. 20  Ford focus
+[✓]  3. +48544117419  Wuja Czesław  Fiat
+[✓]  4. +48607375160  Klient · Audi a3 · 1 wizyty · ost. 2022-  Audi a3
+[✓]  5. +48502488794  Klient · Fiat 500 · 1 wizyty · ost. 2022  Fiat 500
+[✓]  6. +48500092451  Klient · Nissan juke · 1 wizyty · ost. 2  Nissan juke
+[✓]  7. +48506039675  Klient · Astra · 1 wizyty · ost. 2022-05  Astra
+[✓]  8. +48455032852  Klient · Mercedes · 1 wizyty · ost. 2022  Mercedes
+[✓]  9. +48721435255  Wiktor Bmw Policjant  BMW f10
+[✓] 10. +48507963887  Sebastian PDR Toruń  BMW f11
+[✓] 11. +48721654297  Klient · Astra · 1 wizyty · ost. 2022-04  Astra
+[✓] 12. +48605924910  Insignia  
+[✓] 13. +48600441405  Klient · mini one · 1 wizyty · ost. 2022  mini one
+[✓] 14. +48506242715  Reflektory  toyota
+[✓] 15. +48663005625  Klient · Kia optima · 1 wizyty · ost. 20  Kia optima
+[✓] 16. +48664608279  Lampy  
+[✓] 17. +48604802083  Kuga  
+[✓] 18. +48512848417  Sebastian E60  BMW e61
+[✓] 19. +48665229047  Polo  
+[✓] 20. +48533800828  Madzia  

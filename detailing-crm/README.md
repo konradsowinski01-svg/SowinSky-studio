@@ -56,8 +56,28 @@ cd detailing-crm
 PYTHONPATH=. python3 -m unittest discover -s tests -v
 ```
 
+## Paczki SMS + wysyłka
+
+Treść: [`data/message.txt`](data/message.txt)
+
+```bash
+# Podziel listę na paczki po 20
+python3 -m detailing_crm batches --size 20
+
+# Podgląd paczki 1 (bez wysyłki)
+python3 -m detailing_crm sms --batch 1
+
+# Wysyłka paczki 1 z iPhone’a (Wiadomości + Przekazywanie SMS)
+python3 -m detailing_crm sms --batch 1 --send
+```
+
+Po każdym udanym SMS pojawia się **✓** w `contacts.csv` i w `data/batches/batch_XX.txt`.
+
+Wymagane: iPhone → Ustawienia → Wiadomości → **Przekazywanie SMS** → Mac.
+
 ## Uwagi
 
 - Wpisy bez numeru zostają w `events`, ale nie tworzą kontaktu.
 - Sugerowana nazwa = imię z tytułu, jeśli kiedyś padło; inaczej `Klient · auto · N wizyty · ost. RRRR-MM`.
 - Eksport używa AppleScript (zbiorczy odczyt) — pierwszy raz macOS może zapytać o dostęp.
+- Wiadomość jest długa → pójdzie jako kilka SMS-ów na numer (normalne).

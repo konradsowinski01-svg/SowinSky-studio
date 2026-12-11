@@ -1,0 +1,22 @@
+Paczka 3/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48798564106  Klient · Ford focus · 1 wizyty · ost. 20  Ford focus
+[✓]  2. +48695354814  Klient · Volvo · 16 wizyty · ost. 2025-0  Volvo
+[✓]  3. +48661691434  Klient · Nissan · 1 wizyty · ost. 2025-0  Nissan
+[✓]  4. +48693732283  Klient · Hyundai · 1 wizyty · ost. 2025-  Hyundai
+[✓]  5. +48794609319  Klient · Passat b6 · 3 wizyty · ost. 202  passat b8
+[✓]  6. +48729617913  Klient · Toyota aygo · 4 wizyty · ost. 2  Ford Mondeo
+[✓]  7. +48501781398  Nałożenie  Toyota rav4
+[✓]  8. +48724754344  Klient · Audi a6c6 · 1 wizyty · ost. 202  Audi a6c6
+[✓]  9. +48608383764  Klient · Range Rover evoque · 1 wizyty ·  Range Rover evoque
+[✓] 10. +48691522497  Klient · Mustang · 1 wizyty · ost. 2025-  Mustang
+[✓] 11. +48602785455  Klient · Toyota chr · 1 wizyty · ost. 20  Toyota chr
+[✓] 12. +48505049875  Klient · 1 wizyty · ost. 2025-08  
+[✓] 13. +48500110750  Klient · Honda · 1 wizyty · ost. 2025-07  Honda
+[✓] 14. +48609470257  Klient · Skoda · 1 wizyty · ost. 2025-07  Skoda
+[✓] 15. +48691616001  Klient · Bmw · 1 wizyty · ost. 2025-07  Bmw
+[✓] 16. +48696170308  Klient · Volvo · 1 wizyty · ost. 2025-07  Volvo
+[✓] 17. +48508375354  Klient · Smax · 2 wizyty · ost. 2025-07  Smax
+[✓] 18. +48609489220  Klient · Mustang · 1 wizyty · ost. 2025-  Mustang
+[✓] 19. +48692589249  Klient · Bmw boczek · 1 wizyty · ost. 20  Bmw boczek
+[✓] 20. +48504151401  Klient · Bmw f10 · 1 wizyty · ost. 2025-  Bmw f10

@@ -1,0 +1,22 @@
+Paczka 4/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48783512754  Klient · Puma pompa · 4 wizyty · ost. 20  Puma pompa
+[✓]  2. +48502058203  Klient · Seat Leon · 1 wizyty · ost. 202  Seat Leon
+[✓]  3. +48664680266  Klient · Kia · 1 wizyty · ost. 2025-07  Kia
+[✓]  4. +48668241301  Klient · Skoda kodiaq · 3 wizyty · ost.   Volvo xc60
+[✓]  5. +48785966945  Klient · Renault laguna · 2 wizyty · ost  Bmw f11
+[✓]  6. +48513100942  Sylwia Bmw Sasiadka  BMW
+[✓]  7. +48507727066  Klient · Audi a4 · 1 wizyty · ost. 2025-  Audi a4
+[✓]  8. +48667046861  Klient · Bmw x1 · 1 wizyty · ost. 2025-0  Bmw x1
+[✓]  9. +48728451175  Klient · Kia ceed · 1 wizyty · ost. 2025  Kia ceed
+[✓] 10. +48604345388  Klient · Nissan quashkai · 1 wizyty · os  Nissan quashkai
+[✓] 11. +48667016261  Polo  Audi
+[✓] 12. +48881074101  Klient · Mercedes b · 5 wizyty · ost. 20  Mercedes b
+[✓] 13. +48784278278  Klient · Audi · 1 wizyty · ost. 2025-05  Audi
+[✓] 14. +48732833246  Klient · Kia ceed · 1 wizyty · ost. 2025  Kia ceed
+[✓] 15. +48668978874  Klient · Mercedes w204 · 1 wizyty · ost.  Mercedes w204
+[✓] 16. +48669491382  Leon  Volvo
+[✓] 17. +48570913976  Klient · Bmw f10 · 2 wizyty · ost. 2025-  Bmw g30
+[✓] 18. +48607358870  Klient · Bmw · 3 wizyty · ost. 2025-04  Bmw
+[✓] 19. +48505067693  Klient · Honda jezu · 2 wizyty · ost. 20  Honda jezu
+[✓] 20. +48693387589  Hundai  hyundai

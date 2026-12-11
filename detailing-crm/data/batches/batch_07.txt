@@ -1,0 +1,22 @@
+Paczka 7/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48513240891  Klient · Astra · 1 wizyty · ost. 2024-10  Astra
+[✓]  2. +48793987383  Klient · Bmw e92 · 1 wizyty · ost. 2024-  Bmw e92
+[✓]  3. +48509407227  Klient · Bmw e60 · 1 wizyty · ost. 2024-  Bmw e60
+[✓]  4. +48697981663  Klient · 1 wizyty · ost. 2024-10  
+[✓]  5. +48794085251  Klient · octavia 100 · 1 wizyty · ost. 2  octavia 100
+[✓]  6. +48508362492  Klient · Mazda cx5 · 2 wizyty · ost. 202  Volvo xc40
+[✓]  7. +48513597112  Klient · Cupra Formento · 1 wizyty · ost  Cupra Formento
+[✓]  8. +48600389029  Krzysztof Skowroński Remonty  Citroen bus
+[✓]  9. +48501627655  Klient · 1 wizyty · ost. 2024-09  
+[✓] 10. +48607190485  Ula Fijałkowska  
+[✓] 11. +48669553745  Klient · Mercedes · 2 wizyty · ost. 2024  Mercedes
+[✓] 12. +48509839579  Klient · Audi a4 · 1 wizyty · ost. 2024-  Audi a4
+[✓] 13. +48514357148  Klient · Passat b6 · 1 wizyty · ost. 202  Passat b6
+[✓] 14. +48795373743  Klient · opel signum · 1 wizyty · ost. 2  opel signum
+[✓] 15. +48728463634  Komis Weglowa  
+[✓] 16. +48790671956  Klient · Bmw · 1 wizyty · ost. 2024-08  Bmw
+[✓] 17. +48731521121  Klient · Bmw e60 · 1 wizyty · ost. 2024-  Bmw e60
+[✓] 18. +48726540280  Klient · Nissan juke · 3 wizyty · ost. 2  Ford Mondeo
+[✓] 19. +48729712033  Reflektory  Volvo
+[✓] 20. +48725815559  Klient · Bmw e60 · 1 wizyty · ost. 2024-  Bmw e60

@@ -1,0 +1,22 @@
+Paczka 9/18 — 20 numerów
+----------------------------------------
+[✓]  1. +48795898399  Klient · Mercedes cla35 · 1 wizyty · ost  Mercedes cla35
+[✓]  2. +48697439837  Klient · Opel vectra · 3 wizyty · ost. 2  Opel vectra
+[✓]  3. +48507637507  Klient · Bmw x4 · 3 wizyty · ost. 2024-0  Bmw x4
+[✓]  4. +48793117711  Klient · Passat CC · 3 wizyty · ost. 202  Audi a4
+[✓]  5. +48570584826  Klient · Mazda cx3 · 1 wizyty · ost. 202  Mazda cx3
+[✓]  6. +48724223531  E90  
+[✓]  7. +48661691532  Tiguan  Kia
+[✓]  8. +48662672222  Klient · Audi q5 · 3 wizyty · ost. 2024-  Audi q5
+[✓]  9. +48723506377  Insignia  Opel vectra
+[✓] 10. +48691041760  Bartosz Markiewicz  Astra g
+[✓] 11. +48666309419  Jakub  Mercedes
+[✓] 12. +48729710849  Klient · Peugeot 200 · 1 wizyty · ost. 2  Peugeot 200
+[✓] 13. +48725004402  Klient · Passat B · 1 wizyty · ost. 2024  Passat B
+[✓] 14. +48604408064  Klient · Bmw f10 · 2 wizyty · ost. 2024-  Bmw f10
+[✓] 15. +48888683517  Klient · 1 wizyty · ost. 2024-04  
+[✓] 16. +48724029179  Klient · 1 wizyty · ost. 2024-04  
+[✓] 17. +48665888144  Cordoba  Opel meriva
+[✓] 18. +48608207819  Klient · Audi a6 · 1 wizyty · ost. 2024-  Audi a6
+[✓] 19. +48697896585  Gośka  
+[✓] 20. +48531889376  Klient · mini · 1 wizyty · ost. 2024-03  mini
