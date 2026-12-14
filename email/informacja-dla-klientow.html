@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="format-detection" content="telephone=no,date=no,address=no,email=no" />
+    <!-- Gmail na iPhonie i Androidzie przestaje podmieniać kolory tylko wtedy, gdy te dwa znaczniki są w wysłanej wiadomości. -->
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light only" />
+    <title>Informacja dla klientów</title>
+    <style>
+      :root,
+      body {
+        color-scheme: light only;
+      }
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      table,
+      td {
+        border-collapse: collapse;
+        mso-table-lspace: 0;
+        mso-table-rspace: 0;
+      }
+      img {
+        border: 0;
+        outline: none;
+        text-decoration: none;
+        -ms-interpolation-mode: bicubic;
+      }
+      a {
+        color: inherit;
+      }
+      /* Gmail zamienia doctype na <u>. Ta reguła rozciąga maila na szerokość ekranu w aplikacji Gmail. */
+      u + .body .email-root {
+        width: 100% !important;
+        min-width: 100% !important;
+      }
+    </style>
+    <style>
+      @media screen and (max-width: 640px) {
+        .email-root {
+          width: 100% !important;
+        }
+        .pad {
+          padding-left: 24px !important;
+          padding-right: 24px !important;
+        }
+      }
+    </style>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .bg-page {
+          background-color: #f8f8f8 !important;
+        }
+        td.bg-navy {
+          background-color: #33386f !important;
+        }
+        td.bg-orange {
+          background-color: #ed7d1b !important;
+        }
+        .t-light {
+          color: #dce5ef !important;
+        }
+        .t-orange {
+          color: #d36e35 !important;
+        }
+        .t-title {
+          color: #14201a !important;
+        }
+        .t-body {
+          color: #50625a !important;
+        }
+        .t-ink,
+        .t-ink strong,
+        .t-ink span {
+          color: #1f1e1b !important;
+        }
+        .t-quote,
+        .t-quote span {
+          color: #344256 !important;
+        }
+        .t-muted,
+        .t-muted a,
+        .t-muted span {
+          color: #3c424d !important;
+        }
+        .t-accent,
+        .t-accent strong {
+          color: #e67411 !important;
+        }
+        .btn,
+        .btn a {
+          background-color: #ed7d1b !important;
+          color: #1f1e1b !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="body" class="body bg-page" bgcolor="#f8f8f8" style="margin:0;padding:0;width:100%;background-color:#f8f8f8;color:#1f1e1b;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+    <div id="jak-wyslac" style="margin:0;padding:16px 20px;background:#fff3cd;color:#1f1e1b;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.4;text-align:left;">
+      <p style="margin:0 0 8px;"><strong>Nie kopiuj kodu.</strong> Ten żółty pasek nie wchodzi do wiadomości. Masz widzieć kolorowy mail pod spodem, nie napisy z &lt;html&gt;.</p>
+      <p style="margin:0 0 12px;">Kliknij przycisk, potem w Gmailu wklej w treść wiadomości i wyślij.</p>
+      <button type="button" id="kopiuj" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#1f1e1b;background:#ed7d1b;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;">Kopiuj maila</button>
+    </div>
+    <div id="mail">
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light only" />
+    <meta name="x-apple-disable-message-reformatting" content="true" />
+    <style>
+      :root { color-scheme: light only; }
+      .email-root { width: 100% !important; min-width: 100% !important; }
+      u + .body .email-root { width: 100% !important; min-width: 100% !important; }
+    </style>
+    <style>
+      @media screen and (max-width: 640px) {
+        .email-root { width: 100vw !important; min-width: 100vw !important; }
+      }
+    </style>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .bg-page { background-color: #f8f8f8 !important; }
+        td.bg-navy { background-color: #33386f !important; }
+        td.bg-orange, .btn { background-color: #ed7d1b !important; }
+        .t-light { color: #dce5ef !important; }
+        .t-orange { color: #d36e35 !important; }
+        .t-title { color: #14201a !important; }
+        .t-body, .t-body p, .t-body strong { color: #50625a !important; }
+        .t-ink, .t-ink strong, .t-ink span { color: #1f1e1b !important; }
+        .t-quote, .t-quote span { color: #344256 !important; }
+        .t-muted, .t-muted a, .t-muted span { color: #3c424d !important; }
+        .t-accent, .t-accent strong { color: #e67411 !important; }
+        .btn a { color: #1f1e1b !important; background-color: #ed7d1b !important; }
+      }
+    </style>
+    <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#f8f8f8;">
+      Informacja o współpracy z SowinSky.Studio
+    </div>
+    <table role="presentation" class="email-root bg-page" width="100%" bgcolor="#f8f8f8" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;margin:0;background-color:#f8f8f8;border-collapse:collapse;">
+      <tbody>
+        <tr>
+          <td class="bg-navy" align="center" bgcolor="#33386f" style="background-color:#33386f;padding:22px 32px 20px;">
+            <p class="t-light" style="margin:0;font-family:Georgia,'Times New Roman',Times,serif;font-size:13px;line-height:1.65;font-weight:bold;color:#dce5ef;text-align:center;">
+              INFORMACJA DLA KLIENTÓW
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td class="bg-page" bgcolor="#f8f8f8" style="background-color:#f8f8f8;padding:0;font-size:0;line-height:0;">
+            <!-- Obraz 1: adres blob działa tylko w karcie emailbuilder.online. Podmień src na publiczny https, inaczej odbiorca zobaczy pustkę. -->
+            <img src="blob:https://emailbuilder.online/62207648-9f6a-49fa-9c52-b963ea5b85fe" alt="PHOTO — restored wetland, early morning" style="display:block;width:100%;height:auto;border:0;" />
+          </td>
+        </tr>
+        <tr>
+          <td class="bg-page" align="center" bgcolor="#f8f8f8" style="background-color:#f8f8f8;padding:32px 0 0;">
+            <table role="presentation" class="bg-page" width="100%" bgcolor="#f8f8f8" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f8f8f8;border-collapse:collapse;">
+              <tbody>
+                <tr>
+                  <td class="pad" style="padding:0 32px 14px;">
+                    <p class="t-orange" style="margin:0;font-family:Georgia,'Times New Roman',Times,serif;font-size:11px;line-height:1.65;font-weight:bold;color:#d36e35;text-align:left;">
+                      NOWA WSPÓŁPRACA
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" style="padding:0 32px 12px;">
+                    <p class="t-title" style="margin:0;font-family:Georgia,'Times New Roman',Times,serif;font-size:28px;line-height:1.18;font-weight:bold;color:#14201a;text-align:left;">
+                      Technologia, która realnie przyspiesza Twój biznes
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad t-body" style="padding:0 32px 8px;font-family:Georgia,'Times New Roman',Times,serif;font-size:16px;line-height:1.65;color:#50625a;">
+                    <p style="margin:0;color:#50625a;">
+                      <strong style="color:#50625a;">Szanowni państwo</strong>,<br />
+                      z przyjemnością informujemy o nawiązaniu współpracy z ,,<span class="t-accent" style="color:#e67411;"><strong style="color:#e67411;">SowinSky.Studio</strong></span><strong style="color:#50625a;">"</strong>.<br />
+                      Studiem technologicznym tworzącym nowoczesne rozwiązania IT dla firm i klientów indywidualnych.
+                    </p>
+                    <p style="margin:12px 0 0;color:#50625a;">
+                      W ofercie studia znajdują się rozwiązania, które pomagają firmom budować profesjonalną obecność w internecie, usprawniać codzienną pracę i rozwijać działalność, między innymi:
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" style="padding:18px 32px 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                      <tbody>
+                        <tr>
+                          <td width="32" valign="middle" style="width:32px;font-size:0;line-height:0;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                              <tbody>
+                                <tr>
+                                  <td class="bg-orange" width="32" height="32" bgcolor="#ed7d1b" style="width:32px;height:32px;background-color:#ed7d1b;font-size:0;line-height:0;">&nbsp;</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                          <td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+                          <td class="t-ink" valign="middle" style="font-family:Georgia,'Times New Roman',Times,serif;font-size:16px;line-height:1.5;color:#1f1e1b;">
+                            <strong style="color:#1f1e1b;">Strony internetowe i sklepy online</strong><br />
+                            <span style="color:#1f1e1b;">Nowoczesna i profesjonalna prezentacja firmy oraz jej oferty.Interaktywne strony i sklepy które sprzedają.</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" style="padding:16px 32px 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                      <tbody>
+                        <tr>
+                          <td width="32" valign="middle" style="width:32px;font-size:0;line-height:0;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                              <tbody>
+                                <tr>
+                                  <td class="bg-orange" width="32" height="32" bgcolor="#ed7d1b" style="width:32px;height:32px;background-color:#ed7d1b;font-size:0;line-height:0;">&nbsp;</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                          <td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+                          <td class="t-ink" valign="middle" style="font-family:Georgia,'Times New Roman',Times,serif;font-size:16px;line-height:1.5;color:#1f1e1b;">
+                            <strong style="color:#1f1e1b;">Aplikacje webowe i mobilne</strong><br />
+                            <span style="color:#1f1e1b;">od wewnętrznych narzędzi indywidualnych po gry . Wdrażanie na App Store i Sklep Play oraz Web App.</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" style="padding:16px 32px 8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                      <tbody>
+                        <tr>
+                          <td width="32" valign="middle" style="width:32px;font-size:0;line-height:0;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                              <tbody>
+                                <tr>
+                                  <td class="bg-orange" width="32" height="32" bgcolor="#ed7d1b" style="width:32px;height:32px;background-color:#ed7d1b;font-size:0;line-height:0;">&nbsp;</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                          <td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+                          <td class="t-ink" valign="middle" style="font-family:Georgia,'Times New Roman',Times,serif;font-size:16px;line-height:1.5;color:#1f1e1b;">
+                            <strong style="color:#1f1e1b;">Systemy dedykowane i automatyzacje</strong><br />
+                            <span style="color:#1f1e1b;">Indywidualne programy wewnętrzne które rozwiązują ukierunkowany problem. Wdrażanie lokalnych modeli LLM.</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" align="center" style="padding:30px 32px;font-size:0;line-height:0;">
+                    <!-- Obraz 2: ten sam problem co wyżej. Podmień src na publiczny https. -->
+                    <img src="blob:https://emailbuilder.online/e99290e1-848c-4a3a-b37d-0724829cba96" alt="" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border:0;border-radius:9999px;" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" style="padding:0 32px 8px;">
+                    <p class="t-quote" style="margin:0;font-family:Georgia,'Times New Roman',Times,serif;font-size:15px;line-height:1.7;color:#344256;text-align:center;">
+                      <span style="color:#344256;">W ramach naszej współpracy chcielibyśmy polecić Państwu usługi Sowinsky Studio. Wierzymy, że odpowiednio dobrane rozwiązania technologiczne mogą stanowić realne wsparcie w prowadzeniu i rozwijaniu działalności.</span>
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" style="padding:16px 32px;">
+                    <p class="t-ink" style="margin:0;font-family:Georgia,'Times New Roman',Times,serif;font-size:16px;line-height:1.5;color:#1f1e1b;text-align:center;">
+                      Zapraszamy do zapoznania się z ofertą i dotychczasowymi realizacjami:
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" align="center" style="padding:4px 32px 16px;">
+                    <table role="presentation" class="btn bg-orange" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#ed7d1b" style="background-color:#ed7d1b;border-collapse:separate;border-radius:9999px;border:1px solid #c06e17;">
+                      <tbody>
+                        <tr>
+                          <td class="btn bg-orange" align="center" bgcolor="#ed7d1b" style="background-color:#ed7d1b;border-radius:9999px;padding:12px 28px;">
+                            <a href="https://sowinsky-studio.pl/#/w" target="_blank" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.2;font-weight:bold;color:#1f1e1b;text-decoration:none;display:inline-block;">SowinSky-studio.pl</a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pad" style="padding:4px 32px 32px;">
+                    <p class="t-muted" style="margin:0;font-family:Georgia,'Times New Roman',Times,serif;font-size:13px;line-height:1.65;color:#3c424d;text-align:center;">
+                      <span style="color:#3c424d;">W przypadku zainteresowania szczegółami lub chęci omówienia własnego projektu zapraszamy do bezpośredniego kontaktu z </span><a href="https://sowinsky-studio.pl/#contact" target="_blank" style="color:#3c424d;text-decoration:underline;"><span style="color:#3c424d;">SowinSky.studio</span></a><span style="color:#3c424d;">.</span>
+                    </p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="bg-navy" align="center" bgcolor="#33386f" style="background-color:#33386f;border-top:1px solid #dae7db;padding:22px 32px 26px;">
+            <p class="t-light" style="margin:0;font-family:Georgia,'Times New Roman',Times,serif;font-size:12px;line-height:1.75;color:#dce5ef;text-align:center;">
+              SOWIŃSCY FINANSE · BIURO RACHUNKOWE
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <script>
+      function zaznaczMail() {
+        var mail = document.getElementById("mail");
+        var range = document.createRange();
+        range.selectNodeContents(mail);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return mail;
+      }
+      document.addEventListener("copy", function (e) {
+        var mail = document.getElementById("mail");
+        if (!mail || !e.clipboardData) return;
+        e.clipboardData.setData("text/html", mail.innerHTML);
+        e.clipboardData.setData("text/plain", mail.innerText);
+        e.preventDefault();
+      });
+      document.getElementById("kopiuj").addEventListener("click", function () {
+        zaznaczMail();
+        var ok = document.execCommand("copy");
+        window.getSelection().removeAllRanges();
+        this.textContent = ok ? "Skopiowane. Wklej w Gmailu." : "Nie wyszło. Zaznacz kolorowy mail i skopiuj.";
+      });
+    </script>
+  </body>
+</html>

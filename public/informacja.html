@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <title>Informacja dla klientów</title>
+    <style>
+      :root {
+        color-scheme: light only;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        background: #f8f8f8;
+        color: #1f1e1b;
+      }
+      body {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      .bar {
+        background: #33386f;
+        color: #dce5ef;
+        text-align: center;
+        padding: 22px 20px 20px;
+      }
+      .bar p {
+        margin: 0;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.04em;
+      }
+      .foot {
+        border-top: 1px solid #dae7db;
+        padding: 22px 20px 26px;
+      }
+      .foot p {
+        font-size: 12px;
+        font-weight: normal;
+        letter-spacing: 0.03em;
+      }
+      main {
+        width: min(680px, 100%);
+        margin: 0 auto;
+        padding: 32px 20px 36px;
+      }
+      .eyebrow {
+        margin: 0 0 14px;
+        color: #d36e35;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 0.06em;
+      }
+      h1 {
+        margin: 0 0 12px;
+        color: #14201a;
+        font-size: 28px;
+        line-height: 1.18;
+        font-weight: bold;
+      }
+      .lead {
+        margin: 0;
+        color: #50625a;
+      }
+      .lead + .lead {
+        margin-top: 12px;
+      }
+      .accent {
+        color: #e67411;
+      }
+      .list {
+        margin: 22px 0 8px;
+        padding: 0;
+        list-style: none;
+      }
+      .list li {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin: 0 0 16px;
+        color: #1f1e1b;
+      }
+      .mark {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        background: #ed7d1b;
+      }
+      .list strong {
+        display: block;
+      }
+      .quote {
+        margin: 28px 0 0;
+        color: #344256;
+        font-size: 15px;
+        line-height: 1.7;
+        text-align: center;
+      }
+      .cta {
+        margin: 16px 0;
+        text-align: center;
+        color: #1f1e1b;
+      }
+      .button {
+        display: inline-block;
+        margin: 4px 0 16px;
+        padding: 12px 28px;
+        background: #ed7d1b;
+        color: #1f1e1b;
+        border: 1px solid #c06e17;
+        border-radius: 999px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        line-height: 1.2;
+        text-decoration: none;
+      }
+      .note {
+        margin: 0;
+        color: #3c424d;
+        font-size: 13px;
+        text-align: center;
+      }
+      .note a {
+        color: #3c424d;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <p>INFORMACJA DLA KLIENTÓW</p>
+    </header>
+    <main>
+      <p class="eyebrow">NOWA WSPÓŁPRACA</p>
+      <h1>Technologia, która realnie przyspiesza Twój biznes</h1>
+      <p class="lead">
+        <strong>Szanowni państwo</strong>,<br />
+        z przyjemnością informujemy o nawiązaniu współpracy z ,,<strong class="accent">SowinSky.Studio</strong>".<br />
+        Studiem technologicznym tworzącym nowoczesne rozwiązania IT dla firm i klientów indywidualnych.
+      </p>
+      <p class="lead">
+        W ofercie studia znajdują się rozwiązania, które pomagają firmom budować profesjonalną obecność w internecie, usprawniać codzienną pracę i rozwijać działalność, między innymi:
+      </p>
+      <ul class="list">
+        <li>
+          <span class="mark" aria-hidden="true"></span>
+          <span>
+            <strong>Strony internetowe i sklepy online</strong>
+            Nowoczesna i profesjonalna prezentacja firmy oraz jej oferty.Interaktywne strony i sklepy które sprzedają.
+          </span>
+        </li>
+        <li>
+          <span class="mark" aria-hidden="true"></span>
+          <span>
+            <strong>Aplikacje webowe i mobilne</strong>
+            od wewnętrznych narzędzi indywidualnych po gry . Wdrażanie na App Store i Sklep Play oraz Web App.
+          </span>
+        </li>
+        <li>
+          <span class="mark" aria-hidden="true"></span>
+          <span>
+            <strong>Systemy dedykowane i automatyzacje</strong>
+            Indywidualne programy wewnętrzne które rozwiązują ukierunkowany problem. Wdrażanie lokalnych modeli LLM.
+          </span>
+        </li>
+      </ul>
+      <p class="quote">
+        W ramach naszej współpracy chcielibyśmy polecić Państwu usługi Sowinsky Studio. Wierzymy, że odpowiednio dobrane rozwiązania technologiczne mogą stanowić realne wsparcie w prowadzeniu i rozwijaniu działalności.
+      </p>
+      <p class="cta">Zapraszamy do zapoznania się z ofertą i dotychczasowymi realizacjami:</p>
+      <p class="cta"><a class="button" href="https://sowinsky-studio.pl/#/w">SowinSky-studio.pl</a></p>
+      <p class="note">
+        W przypadku zainteresowania szczegółami lub chęci omówienia własnego projektu zapraszamy do bezpośredniego kontaktu z
+        <a href="https://sowinsky-studio.pl/#contact">SowinSky.studio</a>.
+      </p>
+    </main>
+    <footer class="bar foot">
+      <p>SOWIŃSCY FINANSE · BIURO RACHUNKOWE</p>
+    </footer>
+  </body>
+</html>
